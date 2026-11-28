@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rpg.hibitool.com/sitemap.xml

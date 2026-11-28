@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>人生RPG｜習慣とタスクで勇者を育てる（無料・登録不要）</title>
+<meta name="description" content="毎日の習慣やタスクを終えると経験値とゴールドが入り、ドット絵の勇者がレベルアップ。連続記録が途切れるとHPが減る。力・知・体・心のステータス、やめたい習慣、自分へのごほうびと装備のお店つき。登録不要・無料。">
+<link rel="canonical" href="https://rpg.hibitool.com/">
+<meta property="og:site_name" content="hibitool（ひびツール）"><meta property="og:image" content="https://rpg.hibitool.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1d1b3a">
+<meta property="og:type" content="website"><meta property="og:title" content="人生RPG｜習慣とタスクで勇者を育てる"><meta property="og:description" content="習慣を続けると経験値が入り、ドット絵の勇者がレベルアップ。サボるとHPが減る。"><meta property="og:url" content="https://rpg.hibitool.com/"><meta property="og:locale" content="ja_JP">
+<link rel="icon" href="favicon-48.png" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料ですか？登録は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で、会員登録もアプリのインストールもいりません。記録はこの端末のブラウザの中だけに保存されます（経験値をAIに決めてもらうときだけ、項目の名前を送ります。名前は保存されません）。機種変更のときは「記録」タブのバックアップを使ってください。"}}, {"@type": "Question", "name": "経験値はどうやって決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "項目の名前を見て、AIが決めます。かかる時間や体・頭の負担、回数や分数の大きさから、習慣は3〜30、やること（1回きり）は10〜150の経験値になり、やめたい習慣は2〜15のダメージになります。自分では変えられないので、ズルはできません。同じ習慣を続けると7日ごとに10％ずつ（最大50％）多くもらえます。ゴールドは経験値の約6割です。"}}, {"@type": "Question", "name": "HPが減るのはどんなとき？", "acceptedAnswer": {"@type": "Answer", "text": "決めた曜日の習慣をチェックしないまま日をまたいだときと、やめたい習慣を「やってしまった」と記録したときです。その日の習慣をぜんぶ終えるとHPが10回復し、レベルアップすると全回復します。HPが0になると、ゴールドが半分になって全回復します（レベルは下がりません）。"}}, {"@type": "Question", "name": "夜中の1時にチェックしたら、どの日になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "最初は朝3時を1日の区切りにしているので、前の日の分として記録されます。区切りの時刻は「記録」タブで変えられます。"}}]}</script><!--/FAQ-->
+<style>
+:root{--bg:#1d1b3a;--win:#11132c;--edge:#e8eef7;--ink:#f3f1ea;--sub:#a9b0c8;--hp:#e5484d;--exp:#f2c94c;--gold:#f2c94c;--ok:#5fd38d;--str:#ef6b4a;--int:#5aa2ff;--vit:#5fd38d;--mnd:#c08cff;--line:#2e3260}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) linear-gradient(180deg,#26234d 0,#1d1b3a 280px);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.dot,h1,h2,.num,.tab,.btn{font-family:"DotGothic16",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 30px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 8px}
+header h1{margin:0;font-size:24px;letter-spacing:.06em;color:#fff}
+header h1 span{color:var(--exp)}
+header .date{font-size:13px;color:var(--sub)}
+.win{background:var(--win);border:3px solid var(--edge);border-radius:8px;box-shadow:0 0 0 3px var(--win),0 6px 0 3px rgba(0,0,0,.3);padding:12px 14px;margin:14px 3px}
+.status{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center}
+.stage{position:relative;height:132px;background:linear-gradient(#2b3a78 0 62%,#3d6b3d 62% 100%);border:2px solid #000;border-radius:4px;overflow:hidden}
+.stage svg{position:absolute;image-rendering:pixelated}
+.stage .hero{left:22px;bottom:8px;width:96px;height:96px}
+.stage .pet{left:2px;bottom:6px;width:40px;height:32px}
+.stage .stars{position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 20%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff8,transparent),radial-gradient(1px 1px at 45% 35%,#fff6,transparent),radial-gradient(1px 1px at 88% 40%,#fff6,transparent)}
+.who{font-size:13px;color:var(--sub)}
+.who b{font-family:"DotGothic16";font-size:20px;color:#fff;font-weight:400;margin-right:6px}
+.lv{font-family:"DotGothic16";font-size:15px;color:var(--exp)}
+.bar{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px;font-family:"DotGothic16";font-size:13px}
+.bar i{display:block;height:12px;border:2px solid var(--edge);background:#000;border-radius:2px;position:relative;overflow:hidden}
+.bar i u{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .5s}
+.bar span{font-variant-numeric:tabular-nums;color:var(--sub)}
+.gold{font-family:"DotGothic16";color:var(--gold);margin-top:6px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.stats div{background:#0006;border:1px solid var(--line);border-radius:4px;padding:4px 6px;text-align:center;font-family:"DotGothic16"}
+.stats div b{display:block;font-size:20px;font-weight:400;color:var(--c)}
+.stats div small{font-size:11px;color:var(--sub)}
+.tabs{display:flex;gap:4px;margin:16px 3px 0;overflow-x:auto}
+.tab{flex:1 0 auto;border:3px solid var(--edge);border-bottom:0;background:#0a0b1e;color:var(--sub);padding:8px 10px;border-radius:8px 8px 0 0;font-size:15px}
+.tab[aria-pressed=true]{background:var(--win);color:#fff}
+.pane{margin-top:0;border-top-left-radius:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-of-type{border-bottom:0}
+.chk{width:44px;height:44px;border:3px solid var(--edge);background:#000;border-radius:4px;color:var(--ok);font-family:"DotGothic16";font-size:26px;line-height:1;padding:0}
+.chk.on{background:var(--ok);color:#0b2a17;border-color:#b6f3cd}
+.row.off{opacity:.45}
+.nm{font-size:16px;font-weight:700;word-break:break-word}
+.meta{font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
+.why{font-size:12px;color:var(--sub);margin-top:2px}.why b{color:var(--exp);font-weight:400;font-family:"DotGothic16"}
+.aiw{color:var(--exp);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
+.st{color:var(--c);font-weight:700}
+.fire{color:#ffb347}
+.btn{border:2px solid var(--edge);background:#0a0b1e;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer}
+.btn.main{background:#2c4fd6;border-color:#c9d6ff}
+.btn.red{background:#7a1e25;border-color:#ffb3b8}
+.btn.sm{padding:3px 8px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.chk:focus-visible,.tab:focus-visible{outline:3px solid var(--exp);outline-offset:2px}
+.x{background:none;border:0;color:var(--sub);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px}
+details.add{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.add summary{cursor:pointer;font-family:"DotGothic16";color:var(--exp);font-size:15px}
+.form{display:grid;gap:8px;margin-top:8px}
+.form label{font-size:13px;color:var(--sub)}
+input[type=text],input[type=number],input[type=date],select{font:inherit;font-size:16px;background:#000;color:#fff;border:2px solid var(--line);border-radius:4px;padding:6px 8px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{border:2px solid var(--line);background:#000;color:var(--sub);border-radius:4px;padding:4px 9px;font-size:14px;cursor:pointer}
+.chips button.on{border-color:var(--edge);background:#2c4fd6;color:#fff}
+.empty{color:var(--sub);font-size:14px;padding:8px 0}
+h2{font-size:18px;font-weight:400;margin:14px 0 4px;color:#fff}
+h2:first-child{margin-top:2px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{background:#0006;border:2px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:13px}
+.item svg{width:48px;height:48px;image-rendering:pixelated;display:block;margin:0 auto 4px}
+.item .p{font-family:"DotGothic16";color:var(--gold)}
+.item.eq{border-color:var(--exp)}
+.item.lock{opacity:.5}
+.log{list-style:none;padding:0;margin:0;font-size:13px}
+.log li{padding:5px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px}
+.log li time{color:var(--sub);font-variant-numeric:tabular-nums}
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;margin:8px 0 2px;border-bottom:2px solid var(--line)}
+.chart div{flex:1;background:var(--exp);min-height:2px;position:relative;border-radius:2px 2px 0 0}
+.chart div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--sub);font-family:"DotGothic16"}
+.chartx{display:flex;gap:6px;font-size:11px;color:var(--sub)}.chartx span{flex:1;text-align:center}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;display:grid;gap:6px;pointer-events:none;width:min(92vw,420px)}
+.toast div{background:var(--win);border:3px solid var(--edge);border-radius:6px;padding:8px 12px;font-family:"DotGothic16";font-size:15px;text-align:center;animation:pop 2.6s ease forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(-8px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:60;padding:16px}
+.modal .win{max-width:420px;width:100%;text-align:center}
+.modal h2{font-size:24px;color:var(--exp);margin:6px 0}
+.modal p{margin:6px 0;font-size:15px}
+.modal ul{text-align:left;font-size:14px;padding-left:20px}
+.lvup{animation:flash .6s steps(2) 3}
+@keyframes flash{50%{filter:brightness(1.8)}}
+.hide{display:none!important}
+.read{margin:30px 3px 0;color:var(--sub);font-size:14px}
+.read h2{color:#fff}
+.read dt{color:#fff;font-weight:700;margin-top:10px}
+.read dd{margin:2px 0 0}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:24px 0}
+footer a{color:var(--sub)}
+@media (max-width:420px){.status{grid-template-columns:110px minmax(0,1fr)}.stage{height:120px}.stage .hero{left:14px;width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>人生<span>RPG</span></h1><div class="date" id="today"></div></header>
+
+<div class="win" id="statusWin">
+  <div class="status">
+    <div class="stage"><div class="stars"></div><svg class="pet" id="petSvg" viewBox="0 0 10 8" shape-rendering="crispEdges"></svg><svg class="hero" id="heroSvg" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg></div>
+    <div>
+      <div class="who"><b id="pName"></b><span id="pTitle"></span></div>
+      <div class="lv" id="pLv"></div>
+      <div class="bar" style="--c:var(--hp)"><span>HP</span><i><u id="hpBar"></u></i><span id="hpTxt"></span></div>
+      <div class="bar" style="--c:var(--exp)"><span>EXP</span><i><u id="expBar"></u></i><span id="expTxt"></span></div>
+      <div class="gold" id="pGold"></div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="win pane" id="pane"></div>
+
+<section class="read">
+  <h2>人生RPGとは</h2>
+  <p>毎日の習慣や、やることを終えるたびに経験値（EXP）とゴールドが入り、ドット絵の勇者がレベルアップしていく記録アプリです。決めた習慣をサボった日やめたい習慣をやってしまった日はHPが減り、0になるとゴールドが半分になります。習慣ごとに「力・知・体・心」のどれが伸びるかを決められるので、自分の生活の偏りも見えてきます。貯めたゴールドで、自分へのごほうびや勇者の装備が買えます。</p>
+  <h2>よくある質問</h2>
+  <dl class="faq">
+    <dt>無料ですか？登録は必要ですか？</dt>
+    <dd>無料で、会員登録もアプリのインストールもいりません。記録はこの端末のブラウザの中だけに保存されます（経験値をAIに決めてもらうときだけ、項目の名前を送ります。名前は保存されません）。機種変更のときは「記録」タブのバックアップを使ってください。</dd>
+    <dt>経験値はどうやって決まりますか？</dt>
+    <dd>項目の名前を見て、AIが決めます。かかる時間や体・頭の負担、回数や分数の大きさから、習慣は3〜30、やること（1回きり）は10〜150の経験値になり、やめたい習慣は2〜15のダメージになります。自分では変えられないので、ズルはできません。同じ習慣を続けると7日ごとに10％ずつ（最大50％）多くもらえます。ゴールドは経験値の約6割です。</dd>
+    <dt>HPが減るのはどんなとき？</dt>
+    <dd>決めた曜日の習慣をチェックしないまま日をまたいだときと、やめたい習慣を「やってしまった」と記録したときです。その日の習慣をぜんぶ終えるとHPが10回復し、レベルアップすると全回復します。HPが0になると、ゴールドが半分になって全回復します（レベルは下がりません）。</dd>
+    <dt>夜中の1時にチェックしたら、どの日になりますか？</dt>
+    <dd>最初は朝3時を1日の区切りにしているので、前の日の分として記録されます。区切りの時刻は「記録」タブで変えられます。</dd>
+  </dl>
+</section>
+<footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<div id="modal"></div>
+
+<script>
+/* ================= データ ================= */
+const KEY="rpg-data";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const STATS={str:["力","仕事・家事・がんばり","var(--str)"],int:["知","勉強・読書・仕事の技","var(--int)"],vit:["体","運動・睡眠・食事","var(--vit)"],mnd:["心","趣味・休む・人づきあい","var(--mnd)"]};
+const DIFF=[{n:"かんたん",e:5,dmg:3},{n:"ふつう",e:10,dmg:5},{n:"むずかしい",e:20,dmg:8}];
+const WD="日月火水木金土";
+/* ================= AI の判定（経験値・ダメージ） ================= */
+const AI_URL="https://ai.hibitool.com/rate";
+const eH=x=>x.e??DIFF[x.d??1].e, dH=x=>x.dmg??DIFF[x.d??1].dmg, eT=x=>x.e??DIFF[x.d??1].e*2, dB=x=>x.dmg??DIFF[x.d??1].dmg;
+const aiBusy=new Set(); let aiFail=0;
+async function aiRate(kind,x){
+  if(aiBusy.has(x.id)||aiFail>=3) return; aiBusy.add(x.id);
+  try{
+    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,name:x.n})});
+    if(!r.ok) throw 0; const j=await r.json();
+    if(kind!=="bad"){ if(!(j.exp>0)) throw 0; x.e=j.exp; }
+    if(j.dmg>0) x.dmg=j.dmg; else if(kind==="bad") throw 0;
+    x.why=j.reason||""; x.ai=1; aiFail=0; save(); render();
+  }catch(e){ aiFail++; if(aiFail>=3) render(); }
+  finally{ aiBusy.delete(x.id); }
+}
+function aiSweep(){
+  S.habits.forEach(x=>{ if(!x.ai) aiRate("habit",x); });
+  S.bads.forEach(x=>{ if(!x.ai) aiRate("bad",x); });
+  S.tasks.forEach(x=>{ if(!x.ai&&!x.done) aiRate("task",x); });
+}
+const aiTag=(x,val)=>x.ai?`<span>${val}</span>`:aiFail>=3?`<span>仮 ${val}（AIにつながらないので、あとで判定）</span>`:`<span class="aiw">AIが判定中…</span>`;
+const whyLine=x=>x.ai&&x.why?`<div class="why"><b>AI</b> ${esc(x.why)}</div>`:"";
+const TITLES=[[1,"村人"],[3,"見習い冒険者"],[5,"冒険者"],[10,"剣士"],[15,"騎士"],[20,"勇者"],[30,"英雄"],[40,"伝説の勇者"],[50,"神話の英雄"]];
+const need=lv=>40+lv*20, maxHp=lv=>50+(lv-1)*5, goldOf=e=>Math.ceil(e*0.6);
+const titleOf=lv=>TITLES.filter(t=>lv>=t[0]).at(-1)[1];
+let S={v:1,name:"",lv:1,exp:0,hp:50,gold:0,sx:{str:0,int:0,vit:0,mnd:0},habits:[],bads:[],tasks:[],
+  rewards:[{id:"r1",n:"好きなおやつを食べる",p:100},{id:"r2",n:"動画やゲームを1時間",p:200},{id:"r3",n:"ちょっといいランチ",p:600}],
+  owned:[],eq:{weapon:null,armor:null,hat:null,shield:null,pet:null},log:[],expDay:{},clear:{},lastDay:null,dayStart:3,faints:0,created:null};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null"); if(v&&v.v) S=Object.assign(S,v);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ================= 日付（区切りは朝 dayStart 時） ================= */
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>keyOf(new Date(Date.now()-S.dayStart*3600e3));
+const parseK=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c);};
+const addK=(k,n)=>{const d=parseK(k);d.setDate(d.getDate()+n);return keyOf(d);};
+const wdOf=k=>parseK(k).getDay();
+const sched=(h,k)=>!h.days||!h.days.length||h.days.includes(wdOf(k));
+const fmtK=k=>{const d=parseK(k);return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）";};
+
+/* ================= ドット絵 ================= */
+const HERO=["................","......hhhh......",".....hhhhhh.....","....hhhhhhhh....","....hssssssh....","....ssessess....","....ssssssss....",".....ssmmss.....","....tttttttt....","...stttttttts...","...stttttttts...","....bbbbbbbb....","....llllllll....","....lll..lll....","....lll..lll....","...ooo....ooo..."];
+const BASEPAL={h:"#5a3a22",s:"#f2c9a0",e:"#1b1b1b",m:"#c0645a",t:"#3f8f4a",b:"#6b4a2a",l:"#3b4a6b",o:"#4a3020"};
+const EQUIP={
+  weapon:[
+    {id:"w1",n:"木の剣",p:80,lv:1,c:["#a0703c","#6b4a2a"]},
+    {id:"w2",n:"鉄の剣",p:300,lv:5,c:["#c7ccd6","#5a4a3a"]},
+    {id:"w3",n:"銀の剣",p:800,lv:10,c:["#f1f5fb","#3a5ab8"]},
+    {id:"w4",n:"炎の剣",p:2000,lv:20,c:["#ff7a3d","#ffd23f"]},
+    {id:"w5",n:"星の剣",p:5000,lv:30,c:["#ffe36e","#7b5cff"]}],
+  armor:[
+    {id:"a1",n:"革の鎧",p:150,lv:3,c:"#8a5a2e"},
+    {id:"a2",n:"鉄の鎧",p:600,lv:8,c:"#8d96a3"},
+    {id:"a3",n:"青の鎧",p:1500,lv:15,c:"#3a6fd1"},
+    {id:"a4",n:"金の鎧",p:4000,lv:25,c:"#e0b23a"}],
+  hat:[
+    {id:"h1",n:"布のバンダナ",p:60,lv:1,c:"#d4453b"},
+    {id:"h2",n:"魔法使いの帽子",p:400,lv:5,c:"#6a3fb5"},
+    {id:"h3",n:"鉄のかぶと",p:700,lv:10,c:"#a3acb9"},
+    {id:"h4",n:"王冠",p:6000,lv:35,c:"#f2c94c"}],
+  shield:[
+    {id:"s1",n:"木の盾",p:100,lv:1,c:["#8a5a2e","#c08a4e"]},
+    {id:"s2",n:"鉄の盾",p:500,lv:7,c:["#7d8796","#c7ccd6"]},
+    {id:"s3",n:"紋章の盾",p:2500,lv:20,c:["#2c4fd6","#f2c94c"]}],
+  pet:[
+    {id:"p1",n:"ひよこ",p:300,lv:3},
+    {id:"p2",n:"ねこ",p:900,lv:8},
+    {id:"p3",n:"ちびドラゴン",p:3000,lv:18}]
+};
+const SLOTN={weapon:"武器",armor:"よろい",hat:"かぶりもの",shield:"盾",pet:"おとも"};
+const ITEMS=[{id:"i1",n:"回復薬",p:50,d:"HPを20回復"},{id:"i2",n:"上級回復薬",p:150,d:"HPを全回復"}];
+const findEq=id=>{for(const k in EQUIP){const x=EQUIP[k].find(e=>e.id===id); if(x) return [k,x];} return [null,null];};
+const PETS={
+  p1:{g:["...yyyy...","..yyyyyy..","..yeyyyy..",".oyyyyyyy.","..yyyyyyy.","..yyyyyy..","...yyyy...","...o..o..."],c:{y:"#ffd84d",e:"#1b1b1b",o:"#f08a24"}},
+  p2:{g:[".g....g...",".gg..gg...",".gggggg...",".geggeg...",".ggpggg...",".gggggg.gg",".gggggggg.",".g.g..g.g."],c:{g:"#9aa3ad",e:"#1b1b1b",p:"#f29bb0"}},
+  p3:{g:["..dd......",".dddd..w..",".dedd.ww..","dddddwww..",".ddccdd...",".ddccddd.d","..dddddddd","..d..d...."],c:{d:"#4caf6a",e:"#1b1b1b",c:"#d8f0a0",w:"#2e7d4a"}}
+};
+function px(grid,pal,dx=0,dy=0){let s="";grid.forEach((r,y)=>{[...r].forEach((ch,x)=>{if(ch!=="."&&pal[ch]) s+=`<rect x="${x+dx}" y="${y+dy}" width="1" height="1" fill="${pal[ch]}"/>`;});});return s;}
+function heroMarkup(eq){
+  const pal=Object.assign({},BASEPAL);
+  const [,ar]=findEq(eq.armor); if(ar) pal.t=ar.c;
+  let s=px(HERO,pal);
+  // かぶりもの
+  const [,ht]=findEq(eq.hat);
+  if(ht){
+    if(ht.id==="h1") s+=px(["","","","....rrrrrrrr....","...r............"],{r:ht.c});
+    if(ht.id==="h2") s+=px(["........pp......",".......pppp.....","......pppppp....","...pppppppppppp."],{p:ht.c});
+    if(ht.id==="h3") s+=px(["","......gggg......",".....gggggg.....","....gggggggg....","....g......g...."],{g:ht.c});
+    if(ht.id==="h4") s+=px(["....y.y..y.y....",".....yyyyyy....."],{y:ht.c});
+  }
+  // 盾（左手）
+  const [,sh]=findEq(eq.shield);
+  if(sh) s+=px(["","","","","","","","","..ab............",".aaab...........",".abaa...........",".aaaa...........","..aa............"],{a:sh.c[0],b:sh.c[1]});
+  // 武器（右手）
+  const [,wp]=findEq(eq.weapon);
+  if(wp) s+=px(["..............w.","..............w.","..............w.","..............w.","..............w.","..............w.","..............w.","..............w.",".............kkk","..............k."],{w:wp.c[0],k:wp.c[1]},0,1);
+  return s;
+}
+function petMarkup(id){const p=PETS[id];return p?px(p.g,p.c):"";}
+function eqIcon(slot,it){
+  if(slot==="pet") return `<svg viewBox="0 0 10 8" shape-rendering="crispEdges">${petMarkup(it.id)}</svg>`;
+  const eq={weapon:null,armor:null,hat:null,shield:null};eq[slot]=it.id;
+  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${heroMarkup(eq)}</svg>`;
+}
+
+/* ================= 経験値・HP ================= */
+let pendingModal=[];
+function toast(t){const d=document.createElement("div");d.textContent=t;$("toast").appendChild(d);setTimeout(()=>d.remove(),2700);}
+function addLog(m){S.log.unshift({t:Date.now(),m});S.log=S.log.slice(0,150);}
+function gain(e,g,st,why){
+  const k=today(); S.expDay[k]=(S.expDay[k]||0)+e; S.gold+=g; if(st) S.sx[st]=(S.sx[st]||0)+e;
+  S.exp+=e; const before=S.lv;
+  while(S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;S.hp=maxHp(S.lv);}
+  if(why) addLog(why+`（+${e} EXP・+${g} G）`);
+  if(S.lv>before){addLog(`レベルが ${S.lv} に上がった！`);pendingModal.push({type:"lv",from:before,to:S.lv});}
+}
+function lose(e,g,st){
+  const k=today(); S.expDay[k]=Math.max(0,(S.expDay[k]||0)-e); S.gold=Math.max(0,S.gold-g); if(st) S.sx[st]=Math.max(0,(S.sx[st]||0)-e);
+  S.exp-=e; while(S.exp<0&&S.lv>1){S.lv--;S.exp+=need(S.lv);} if(S.exp<0)S.exp=0; S.hp=Math.min(S.hp,maxHp(S.lv));
+}
+function damage(n,why){
+  S.hp-=n; if(why) addLog(why+`（HP −${n}）`);
+  if(S.hp<=0){const lost=Math.floor(S.gold/2);S.gold-=lost;S.hp=maxHp(S.lv);S.faints++;addLog(`力つきた…　ゴールドを ${lost} G 失い、宿屋で目をさました。`);pendingModal.push({type:"faint",lost});}
+}
+const heal=n=>{S.hp=Math.min(maxHp(S.lv),S.hp+n);};
+const statLv=st=>1+Math.floor(Math.sqrt((S.sx[st]||0)/8));
+
+/* ================= 日をまたいだときの判定 ================= */
+function rollover(){
+  const t=today();
+  if(!S.lastDay){S.lastDay=addK(t,-1);return;}
+  if(S.lastDay>=addK(t,-1)) return;
+  const report=[]; let d=addK(S.lastDay,1), n=0;
+  while(d<t&&n<14){
+    const missed=[], clean=[]; let dmg=0;
+    S.habits.forEach(h=>{ if(h.created<=d&&sched(h,d)&&!h.log[d]){missed.push(h.n);dmg+=dH(h);} });
+    S.bads.forEach(b=>{ if(b.created<=d&&!(b.log[d]>0)) clean.push(b.n); });
+    if(clean.length) gain(3*clean.length,2*clean.length,"mnd",`${fmtK(d)} ${clean.map(x=>"「"+x+"」").join("")}をがまんできた`);
+    if(dmg) damage(dmg,`${fmtK(d)} ${missed.map(x=>"「"+x+"」").join("")}をサボった`);
+    if(missed.length||clean.length) report.push({d,missed,clean,dmg});
+    d=addK(d,1); n++;
+  }
+  S.lastDay=addK(t,-1);
+  if(report.length) pendingModal.unshift({type:"report",report});
+}
+
+/* ================= 画面 ================= */
+let TAB="habit", ADDOPEN=null;
+const TABS=[["habit","習慣"],["bad","やめたい"],["task","タスク"],["shop","お店"],["rec","記録"]];
+function render(){
+  const t=today();
+  $("today").textContent=fmtK(t);
+  $("heroSvg").innerHTML=heroMarkup(S.eq); $("petSvg").innerHTML=petMarkup(S.eq.pet);
+  $("pName").textContent=S.name||"ゆうしゃ"; $("pTitle").textContent=titleOf(S.lv);
+  $("pLv").textContent=`Lv.${S.lv}`;
+  const mh=maxHp(S.lv); $("hpBar").style.width=(S.hp/mh*100)+"%"; $("hpTxt").textContent=`${S.hp}/${mh}`;
+  $("expBar").style.width=(S.exp/need(S.lv)*100)+"%"; $("expTxt").textContent=`${S.exp}/${need(S.lv)}`;
+  $("pGold").textContent=`${S.gold.toLocaleString()} G`;
+  $("stats").innerHTML=Object.entries(STATS).map(([k,v])=>`<div style="--c:${v[2]}"><small>${v[0]}</small><b>${statLv(k)}</b></div>`).join("");
+  $("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" aria-pressed="${k===TAB}" data-t="${k}">${n}</button>`).join("");
+  ({habit:paneHabit,bad:paneBad,task:paneTask,shop:paneShop,rec:paneRec})[TAB]();
+  save();
+  if(pendingModal.length&&!$("modal").innerHTML) showModal(pendingModal.shift());
+  setTimeout(aiSweep,0);
+}
+const stTag=st=>`<span class="st" style="--c:${STATS[st][2]}">${STATS[st][0]}</span>`;
+function streak(h){
+  const t=today(); let d=h.log[t]?t:addK(t,-1), s=0, n=0;
+  while(d>=h.created&&n<800){ if(sched(h,d)){ if(h.log[d]) s++; else break; } d=addK(d,-1); n++; }
+  return s;
+}
+const stOpts=sel=>Object.entries(STATS).map(([k,v])=>`<option value="${k}"${k===sel?" selected":""}>${v[0]}（${v[1]}）</option>`).join("");
+
+function paneHabit(){
+  const t=today(), list=S.habits;
+  const todays=list.filter(h=>sched(h,t)), done=todays.filter(h=>h.log[t]).length;
+  let h=`<h2>今日の習慣 <span class="dot" style="font-size:14px;color:var(--sub)">${done}/${todays.length}</span></h2>`;
+  if(!list.length) h+=`<p class="empty">まだ習慣がありません。下の「習慣を追加」から、毎日続けたいことを入れてください。</p>`;
+  list.slice().sort((a,b)=>(sched(b,t)-sched(a,t))).forEach(x=>{
+    const on=!!x.log[t], s=streak(x), sc=sched(x,t);
+    const days=x.days&&x.days.length&&x.days.length<7?[...x.days].sort().map(i=>WD[i]).join(""):"毎日";
+    h+=`<div class="row${sc?"":" off"}"><button class="chk${on?" on":""}" data-h="${x.id}" ${sc?"":"disabled"} aria-label="${esc(x.n)}を${on?"取り消す":"達成"}">${on?"✓":""}</button>
+      <div><div class="nm">${esc(x.n)}</div><div class="meta">${stTag(x.st)}${aiTag(x,eH(x)+" EXP")}<span>${days}</span>${s?`<span class="fire">連続 ${s} 日${s>=7?`（+${Math.min(50,Math.floor(s/7)*10)}%）`:""}</span>`:""}${sc?"":"<span>今日はお休み</span>"}</div>${whyLine(x)}</div>
+      <button class="x" data-delh="${x.id}">消す</button></div>`;
+  });
+  h+=`<details class="add"${ADDOPEN==="habit"||!list.length?" open":""}><summary>＋ 習慣を追加</summary><form class="form" id="fHabit">
+    <label>習慣の名前<input type="text" id="hName" maxlength="30" placeholder="例：腕立て20回、本を10ページ" required></label>
+    <label>伸びる能力<select id="hSt">${stOpts("vit")}</select></label>
+    <label>やる曜日（何も選ばなければ毎日）</label><div class="chips" id="hDays">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-d="${i}">${WD[i]}</button>`).join("")}</div>
+    <button class="btn main">追加する</button></form>
+    <p class="empty">よくある例：${["早起き","ストレッチ","読書","日記を書く","水を2L飲む","英単語10個"].map(x=>`<button class="btn sm" data-ex="${x}">${x}</button>`).join(" ")}</p></details>`;
+  $("pane").innerHTML=h;
+  $("pane").querySelectorAll("#hDays button").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+  $("pane").querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("hName").value=b.dataset.ex;$("hName").focus();});
+  $("fHabit").onsubmit=e=>{e.preventDefault();const n=$("hName").value.trim();if(!n)return;
+    const days=[...$("pane").querySelectorAll("#hDays .on")].map(b=>+b.dataset.d);
+    S.habits.push({id:uid(),n,st:$("hSt").value,days:days.length===7?[]:days,log:{},created:today()});
+    addLog(`新しい習慣「${n}」を始めた`);ADDOPEN="habit";render();toast("習慣を追加しました");};
+}
+function paneBad(){
+  const t=today();
+  let h=`<h2>やめたい習慣</h2><p class="empty" style="padding-top:0">やってしまったら押す → HPが減ります。1日1回もやらずに日をまたぐと、がまんボーナス（心 +3 EXP）。</p>`;
+  if(!S.bads.length) h+=`<p class="empty">まだありません。「夜ふかし」「間食」「SNSのだらだら見」など。</p>`;
+  S.bads.forEach(b=>{
+    const c=b.log[t]||0; let d=addK(t,-1), clean=0; while(d>=b.created&&!(b.log[d]>0)&&clean<999){clean++;d=addK(d,-1);}
+    h+=`<div class="row"><button class="chk" style="color:var(--hp);font-size:13px" data-b="${b.id}" aria-label="${esc(b.n)}をやってしまった">やった</button>
+      <div><div class="nm">${esc(b.n)}</div><div class="meta">${aiTag(b,"HP −"+dB(b))}<span>今日 ${c} 回</span>${c?"":`<span class="fire">${clean?`がまん ${clean} 日つづいている`:"今日はまだ0回"}</span>`}</div>${whyLine(b)}</div>
+      <div>${c?`<button class="x" data-bu="${b.id}">1回取り消す</button>`:""}<button class="x" data-delb="${b.id}">消す</button></div></div>`;
+  });
+  h+=`<details class="add"${ADDOPEN==="bad"?" open":""}><summary>＋ やめたい習慣を追加</summary><form class="form" id="fBad">
+    <label>名前<input type="text" id="bName" maxlength="30" placeholder="例：夜ふかし、間食" required></label>
+    <button class="btn main">追加する</button><span class="empty" style="padding:0">ダメージの大きさはAIが決めます（名前はAIの判定にだけ使い、保存されません）</span></form></details>`;
+  $("pane").innerHTML=h;
+  $("fBad").onsubmit=e=>{e.preventDefault();const n=$("bName").value.trim();if(!n)return;S.bads.push({id:uid(),n,log:{},created:today()});ADDOPEN="bad";render();};
+}
+function paneTask(){
+  const t=today(), open=S.tasks.filter(x=>!x.done), done=S.tasks.filter(x=>x.done).slice(-10).reverse();
+  let h=`<h2>やること（1回きり）</h2>`;
+  if(!open.length) h+=`<p class="empty">いまはありません。「確定申告」「部屋の片付け」など、終わらせたいことを入れてください。経験値は習慣の2倍です。</p>`;
+  open.sort((a,b)=>(a.due||"9")<(b.due||"9")?-1:1).forEach(x=>{
+    const over=x.due&&x.due<t;
+    h+=`<div class="row"><button class="chk" data-t="${x.id}" aria-label="${esc(x.n)}を完了"></button>
+      <div><div class="nm">${esc(x.n)}</div><div class="meta">${stTag(x.st)}${aiTag(x,eT(x)+" EXP")}${x.due?`<span style="color:${over?"var(--hp)":"inherit"}">しめきり ${fmtK(x.due)}${over?"（過ぎています）":x.due===t?"（今日）":""}</span>`:""}</div>${whyLine(x)}</div>
+      <button class="x" data-delt="${x.id}">消す</button></div>`;
+  });
+  h+=`<details class="add"${ADDOPEN==="task"||!open.length?" open":""}><summary>＋ やることを追加</summary><form class="form" id="fTask">
+    <label>やること<input type="text" id="tName" maxlength="40" placeholder="例：確定申告の書類をそろえる" required></label>
+    <label>伸びる能力<select id="tSt">${stOpts("str")}</select></label>
+    <label>しめきり（なくてもOK）<input type="date" id="tDue"></label><button class="btn main">追加する</button></form></details>`;
+  if(done.length) h+=`<h2>終わったこと</h2>`+done.map(x=>`<div class="row off"><button class="chk on" data-tu="${x.id}" aria-label="完了を取り消す">✓</button><div><div class="nm">${esc(x.n)}</div><div class="meta"><span>${fmtK(x.done)} 完了</span></div></div><span></span></div>`).join("");
+  $("pane").innerHTML=h;
+  $("fTask").onsubmit=e=>{e.preventDefault();const n=$("tName").value.trim();if(!n)return;S.tasks.push({id:uid(),n,st:$("tSt").value,due:$("tDue").value||"",done:null});ADDOPEN="task";render();};
+}
+let SHOPTAB="reward";
+function paneShop(){
+  let h=`<h2>お店 <span class="dot" style="color:var(--gold);font-size:15px">所持金 ${S.gold.toLocaleString()} G</span></h2><div class="chips" style="margin:6px 0 10px">${[["reward","ごほうび"],["equip","装備"],["item","道具"]].map(([k,n])=>`<button data-st="${k}" class="${SHOPTAB===k?"on":""}">${n}</button>`).join("")}</div>`;
+  if(SHOPTAB==="reward"){
+    h+=`<p class="empty" style="padding-top:0">自分で決めたごほうびと交換できます。買ったら本当に楽しんでください。</p>`;
+    S.rewards.forEach(r=>{h+=`<div class="row"><span class="dot" style="color:var(--gold);text-align:center">${r.p}G</span><div class="nm">${esc(r.n)}</div><div><button class="btn sm" data-buyr="${r.id}" ${S.gold<r.p?"disabled":""}>買う</button> <button class="x" data-delr="${r.id}">消す</button></div></div>`;});
+    h+=`<details class="add"><summary>＋ ごほうびを追加</summary><form class="form" id="fRew"><label>ごほうび<input type="text" id="rName" maxlength="30" placeholder="例：漫画を1冊買う" required></label><label>値段（G）<input type="number" id="rP" min="10" step="10" value="300"></label><button class="btn main">追加する</button></form></details>`;
+  }else if(SHOPTAB==="equip"){
+    for(const slot in EQUIP){
+      h+=`<h2 style="font-size:15px">${SLOTN[slot]}</h2><div class="shop">`;
+      EQUIP[slot].forEach(it=>{const own=S.owned.includes(it.id), on=S.eq[slot]===it.id, lock=S.lv<it.lv;
+        h+=`<div class="item${on?" eq":""}${lock&&!own?" lock":""}">${eqIcon(slot,it)}<div>${esc(it.n)}</div>`+
+          (own?`<button class="btn sm" data-eq="${it.id}">${on?"はずす":"装備する"}</button>`:lock?`<div class="p">Lv.${it.lv}から</div>`:`<div class="p">${it.p.toLocaleString()} G</div><button class="btn sm" data-buye="${it.id}" ${S.gold<it.p?"disabled":""}>買う</button>`)+`</div>`;});
+      h+=`</div>`;
+    }
+  }else{
+    h+=`<div class="shop">`+ITEMS.map(it=>`<div class="item"><div class="dot" style="font-size:28px;color:var(--hp)">♥</div><div>${it.n}</div><div style="color:var(--sub)">${it.d}</div><div class="p">${it.p} G</div><button class="btn sm" data-buyi="${it.id}" ${S.gold<it.p||S.hp>=maxHp(S.lv)?"disabled":""}>使う</button></div>`).join("")+`</div>`;
+  }
+  $("pane").innerHTML=h;
+  if($("fRew")) $("fRew").onsubmit=e=>{e.preventDefault();const n=$("rName").value.trim(),p=Math.max(10,+$("rP").value||0);if(!n)return;S.rewards.push({id:uid(),n,p});render();};
+}
+function paneRec(){
+  const t=today(); const days=[...Array(7)].map((_,i)=>addK(t,i-6)); const mx=Math.max(20,...days.map(d=>S.expDay[d]||0));
+  const total=Object.values(S.expDay).reduce((a,b)=>a+b,0);
+  let h=`<h2>この1週間の経験値</h2><div class="chart">${days.map(d=>`<div style="height:${(S.expDay[d]||0)/mx*100}%"><span>${S.expDay[d]||""}</span></div>`).join("")}</div><div class="chartx">${days.map(d=>`<span>${WD[wdOf(d)]}</span>`).join("")}</div>`;
+  h+=`<p class="empty">これまでの経験値 ${total.toLocaleString()}・力つきた回数 ${S.faints} 回</p>`;
+  h+=`<h2>能力</h2>`+Object.entries(STATS).map(([k,v])=>`<div class="bar" style="--c:${v[2]};grid-template-columns:2.6em minmax(0,1fr) 6em"><span style="color:${v[2]}">${v[0]}</span><i><u style="width:${Math.min(100,((S.sx[k]||0)/Math.max(1,...Object.values(S.sx)))*100)}%"></u></i><span>Lv.${statLv(k)}（${S.sx[k]||0}）</span></div>`).join("")+`<p class="empty">${Object.values(STATS).map(v=>v[0]+"＝"+v[1]).join("　")}</p>`;
+  h+=`<h2>冒険の記録</h2><ul class="log">${S.log.slice(0,40).map(l=>{const d=new Date(l.t);return `<li><time>${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</time><span>${esc(l.m)}</span></li>`;}).join("")||'<li><span></span><span>まだ記録がありません</span></li>'}</ul>`;
+  h+=`<h2>設定</h2><div class="form"><label>勇者の名前<input type="text" id="sName" maxlength="12" value="${esc(S.name)}" placeholder="ゆうしゃ"></label>
+    <label>1日の区切り<select id="sDay">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${n===S.dayStart?" selected":""}>朝${n}時${n===0?"（夜中の0時）":""}</option>`).join("")}</select></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkSave" type="button">バックアップを保存</button><label class="btn" style="margin:0">バックアップから戻す<input type="file" id="bkLoad" accept="application/json" class="hide"></label><button class="btn red" id="reset" type="button">はじめからやり直す</button></div><span class="empty" id="bkMsg"></span></div>`;
+  $("pane").innerHTML=h;
+  $("sName").onchange=e=>{S.name=e.target.value.trim();render();};
+  $("sDay").onchange=e=>{S.dayStart=+e.target.value;render();};
+  $("bkSave").onclick=()=>{const b=new Blob([JSON.stringify({app:"rpg",v:1,data:S})],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="jinsei-rpg-"+today()+".json";a.click();};
+  $("bkLoad").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=="rpg"||!j.data)throw 0;S=Object.assign(S,j.data);render();toast("バックアップから戻しました");}catch(err){$("bkMsg").textContent="読み込めませんでした";}};
+  let rs=0; $("reset").onclick=()=>{ if(++rs<2){$("reset").textContent="本当に消す（もう一度押す）";return;} localStorage.removeItem(KEY); location.reload(); };
+}
+
+/* ================= 操作 ================= */
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;TAB=b.dataset.t;ADDOPEN=null;render();};
+$("pane").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const D=b.dataset, t=today();
+  if(D.h){const h=S.habits.find(x=>x.id===D.h); if(!h) return;
+    if(h.log[t]){const ex=h.log[t];delete h.log[t];lose(ex,goldOf(ex),h.st);addLog(`「${h.n}」を取り消した`);toast(`取り消しました（−${ex} EXP）`);}
+    else{h.log[t]=1;const s=streak(h),mult=1+Math.min(0.5,Math.floor(s/7)*0.1),ex=Math.round(eH(h)*mult);h.log[t]=ex;
+      gain(ex,goldOf(ex),h.st,`「${h.n}」を達成`);toast(`+${ex} EXP　+${goldOf(ex)} G${s>1?`　連続${s}日！`:""}`);
+      const todays=S.habits.filter(x=>sched(x,t)); if(todays.length&&todays.every(x=>x.log[t])&&!S.clear[t]){S.clear[t]=1;heal(10);addLog("今日の習慣をぜんぶ達成（HP +10）");setTimeout(()=>toast("今日の習慣ぜんぶ達成！ HP +10"),500);}}
+  }
+  else if(D.delh){if(b.textContent!=="本当に？"){b.textContent="本当に？";return;} S.habits=S.habits.filter(x=>x.id!==D.delh);}
+  else if(D.b){const x=S.bads.find(y=>y.id===D.b);x.log[t]=(x.log[t]||0)+1;damage(dB(x),`「${x.n}」をやってしまった`);toast(`HP −${dB(x)}`);document.querySelector(".stage").classList.add("lvup");setTimeout(()=>document.querySelector(".stage")?.classList.remove("lvup"),1200);}
+  else if(D.bu){const x=S.bads.find(y=>y.id===D.bu);if(x.log[t]>0){x.log[t]--;heal(dB(x));addLog(`「${x.n}」を1回取り消した`);}}
+  else if(D.delb){if(b.textContent!=="本当に？"){b.textContent="本当に？";return;} S.bads=S.bads.filter(x=>x.id!==D.delb);}
+  else if(D.t){const x=S.tasks.find(y=>y.id===D.t);x.done=t;const ex=eT(x);x.ex=ex;gain(ex,goldOf(ex),x.st,`「${x.n}」を終わらせた`);toast(`クリア！ +${ex} EXP　+${goldOf(ex)} G`);}
+  else if(D.tu){const x=S.tasks.find(y=>y.id===D.tu);if(x){lose(x.ex||0,goldOf(x.ex||0),x.st);x.done=null;}}
+  else if(D.delt){S.tasks=S.tasks.filter(x=>x.id!==D.delt);}
+  else if(D.st){SHOPTAB=D.st;}
+  else if(D.buyr){const r=S.rewards.find(x=>x.id===D.buyr);if(S.gold<r.p)return;S.gold-=r.p;addLog(`ごほうび「${r.n}」を手に入れた（−${r.p} G）`);pendingModal.push({type:"reward",n:r.n});}
+  else if(D.delr){S.rewards=S.rewards.filter(x=>x.id!==D.delr);}
+  else if(D.buye){const[slot,it]=findEq(D.buye);if(S.gold<it.p||S.lv<it.lv)return;S.gold-=it.p;S.owned.push(it.id);S.eq[slot]=it.id;addLog(`${it.n}を買って装備した（−${it.p} G）`);toast(`${it.n}を装備した！`);}
+  else if(D.eq){const[slot,it]=findEq(D.eq);S.eq[slot]=S.eq[slot]===it.id?null:it.id;}
+  else if(D.buyi){const it=ITEMS.find(x=>x.id===D.buyi);if(S.gold<it.p)return;S.gold-=it.p;if(it.id==="i1")heal(20);else heal(9999);addLog(`${it.n}を使った（−${it.p} G）`);toast("HPが回復した");}
+  else return;
+  render();
+});
+
+/* ================= お知らせの窓 ================= */
+function showModal(m){
+  let h="";
+  if(m.type==="lv"){const nt=titleOf(m.to)!==titleOf(m.from);const un=[];for(const k in EQUIP)EQUIP[k].forEach(it=>{if(it.lv>m.from&&it.lv<=m.to)un.push(it.n);});
+    h=`<div class="win lvup"><svg viewBox="0 0 16 16" width="96" height="96" shape-rendering="crispEdges" style="image-rendering:pixelated">${heroMarkup(S.eq)}</svg><h2>レベルアップ！</h2><p class="dot" style="font-size:20px">Lv.${m.from} → Lv.${m.to}</p>${nt?`<p>称号が「${titleOf(m.to)}」になった！</p>`:""}<p>最大HP +${(m.to-m.from)*5}・HPが全回復した</p>${un.length?`<p style="color:var(--sub)">お店に新しい装備：${un.join("、")}</p>`:""}<button class="btn main" id="mOk">つづける</button></div>`;}
+  else if(m.type==="faint") h=`<div class="win"><h2 style="color:var(--hp)">力つきた…</h2><p>ゴールドを ${m.lost.toLocaleString()} G 失い、宿屋で目をさました。</p><p style="color:var(--sub)">HPは全回復。レベルはそのままです。今日からまた始めよう。</p><button class="btn main" id="mOk">立ち上がる</button></div>`;
+  else if(m.type==="reward") h=`<div class="win"><h2>ごほうび！</h2><p>「${esc(m.n)}」を手に入れた。</p><p style="color:var(--sub)">がんばった自分のために、ちゃんと楽しんでください。</p><button class="btn main" id="mOk">楽しむ</button></div>`;
+  else if(m.type==="report") h=`<div class="win"><h2>おかえりなさい</h2><p>前回からのできごと</p><ul>${m.report.map(r=>`<li>${fmtK(r.d)}：${r.missed.length?`<span style="color:var(--hp)">サボり ${r.missed.length}件（HP −${r.dmg}）</span>`:""}${r.missed.length&&r.clean.length?"、":""}${r.clean.length?`<span style="color:var(--ok)">がまんできた ${r.clean.length}件</span>`:""}</li>`).join("")}</ul><button class="btn main" id="mOk">今日もがんばる</button></div>`;
+  $("modal").innerHTML=`<div class="modal">${h}</div>`;
+  $("mOk").onclick=()=>{$("modal").innerHTML="";if(pendingModal.length)showModal(pendingModal.shift());};
+  $("mOk").focus();
+}
+
+/* ================= はじめて ================= */
+if(!S.created){
+  S.created=today(); S.lastDay=addK(today(),-1);
+  addLog("冒険が始まった");
+  $("modal").innerHTML=`<div class="modal"><div class="win"><svg viewBox="0 0 16 16" width="96" height="96" shape-rendering="crispEdges" style="image-rendering:pixelated">${heroMarkup(S.eq)}</svg><h2>人生RPGへようこそ</h2><p>習慣やタスクを終えると経験値とゴールドが入り、勇者が育っていきます。サボるとHPが減るので気をつけて。</p><form id="fStart" class="form"><label>勇者の名前<input type="text" id="startName" maxlength="12" placeholder="ゆうしゃ"></label><button class="btn main">冒険をはじめる</button></form></div></div>`;
+  $("fStart").onsubmit=e=>{e.preventDefault();S.name=$("startName").value.trim();$("modal").innerHTML="";render();};
+}
+rollover();
+render();
+// 日付が変わったまま開いていたときのため
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){rollover();render();}});
+</script>
+</body>
+</html>
