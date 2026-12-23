@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-48.png" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料ですか？登録は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で、会員登録もアプリのインストールもいりません。記録はこの端末のブラウザの中だけに保存されます（経験値をAIに決めてもらうときだけ、項目の名前を送ります。名前は保存されません）。機種変更のときは「記録」タブのバックアップを使ってください。"}}, {"@type": "Question", "name": "経験値はどうやって決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "項目の名前を見て、AIが決めます。かかる時間や体・頭の負担、回数や分数の大きさから、習慣は3〜30、やること（1回きり）は10〜150の経験値になり、やめたい習慣は2〜15のダメージになります。自分では変えられないので、ズルはできません。同じ習慣を続けると7日ごとに10％ずつ（最大50％）多くもらえます。ゴールドは経験値の約6割です。"}}, {"@type": "Question", "name": "HPが減るのはどんなとき？", "acceptedAnswer": {"@type": "Answer", "text": "決めた曜日の習慣をチェックしないまま日をまたいだときと、やめたい習慣を「やってしまった」と記録したときです。その日の習慣をぜんぶ終えるとHPが10回復し、レベルアップすると全回復します。HPが0になると、ゴールドが半分になって全回復します（レベルは下がりません）。"}}, {"@type": "Question", "name": "夜中の1時にチェックしたら、どの日になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "最初は朝3時を1日の区切りにしているので、前の日の分として記録されます。区切りの時刻は「記録」タブで変えられます。"}}]}</script><!--/FAQ-->
+<!--FAQ--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料ですか？登録は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で、会員登録もアプリのインストールもいりません。記録はこの端末のブラウザの中だけに保存されます（経験値をAIに決めてもらうときだけ、項目の名前を送ります。名前は保存されません）。機種変更のときは「記録」タブのバックアップを使ってください。"}}, {"@type": "Question", "name": "経験値はどうやって決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "項目の名前を見て、AIが決めます。かかる時間や体・頭の負担、回数や分数の大きさから、習慣は3〜30、やること（1回きり）は10〜150の経験値になり、やめたい習慣は2〜15のダメージになります。自分では変えられないので、ズルはできません。同じ習慣を続けると7日ごとに10％ずつ（最大50％）多くもらえます。ゴールドは経験値の約6割です。"}}, {"@type": "Question", "name": "HPが減るのはどんなとき？", "acceptedAnswer": {"@type": "Answer", "text": "決めた曜日の習慣をチェックしないまま日をまたいだときと、やめたい習慣を「やってしまった」と記録したときです。その日の習慣をぜんぶ終えるとHPが10回復し、レベルアップすると全回復します。HPが0になると、ゴールドが半分になって全回復します（レベルは下がりません）。"}}, {"@type": "Question", "name": "夜中の1時にチェックしたら、どの日になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "最初は朝3時を1日の区切りにしているので、前の日の分として記録されます。区切りの時刻は「記録」タブで変えられます。"}}, {"@type": "Question", "name": "最初はいくつ習慣を入れるといいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1〜3個がおすすめです。決めた曜日にできないとHPが減るので、多く入れすぎると負けが続きます。「腕立て50回」より「腕立て5回」のように、疲れた日でもできる大きさから始めてください。"}}, {"@type": "Question", "name": "毎日できない習慣はどうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "やる曜日だけを選んでください。選んでいない曜日はチェックしなくてもHPは減りません。ジムは月・木だけ、のように使えます。"}}, {"@type": "Question", "name": "ごほうびの値段はどう決めればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "少し待てば届く値段が目安です。何日か続けて1日に入るゴールドを見てから、小さなごほうびは数日分、大きなごほうびは2〜3週間分にすると、続ける張り合いになります。"}}]}</script><!--/FAQ-->
 <style>
 :root{--bg:#1d1b3a;--win:#11132c;--edge:#e8eef7;--ink:#f3f1ea;--sub:#a9b0c8;--hp:#e5484d;--exp:#f2c94c;--gold:#f2c94c;--ok:#5fd38d;--str:#ef6b4a;--int:#5aa2ff;--vit:#5fd38d;--mnd:#c08cff;--line:#2e3260}
 *{box-sizing:border-box;min-width:0}
@@ -109,6 +109,7 @@ footer a{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "人生RPG", "url": "https://rpg.hibitool.com/", "description": "毎日の習慣やタスクを終えると経験値とゴールドが入り、ドット絵の勇者がレベルアップ。連続記録が途切れるとHPが減る。力・知・体・心のステータス、やめたい習慣、自分へのごほうびと装備のお店つき。登録不要・無料。", "applicationCategory": "ProductivityApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<style>.tsukaikata ol,.tsukaikata ul{margin:4px 0 14px;padding-left:1.5em}.tsukaikata li{margin:5px 0;line-height:1.75}</style>
 </head>
 <body>
 <div class="wrap">
@@ -131,9 +132,22 @@ footer a{color:var(--sub)}
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="win pane" id="pane"></div>
 
-<section class="read">
+<section class="tsukaikata read">
   <h2>人生RPGとは</h2>
   <p>毎日の習慣や、やることを終えるたびに経験値（EXP）とゴールドが入り、ドット絵の勇者がレベルアップしていく記録アプリです。決めた習慣をサボった日やめたい習慣をやってしまった日はHPが減り、0になるとゴールドが半分になります。習慣ごとに「力・知・体・心」のどれが伸びるかを決められるので、自分の生活の偏りも見えてきます。貯めたゴールドで、自分へのごほうびや勇者の装備が買えます。</p>
+  <h2>人生RPGの使い方</h2>
+  <ol>
+    <li>「習慣」のタブで、続けたいことを1つ入れ、やる曜日と伸ばしたい力（力・知・体・心）を選びます。</li>
+    <li>やり終えたらチェックを押します。経験値とゴールドが入ります。</li>
+    <li>1回きりの用事は「タスク」に、減らしたいことは「やめたい」に入れます。</li>
+    <li>「お店」で、自分へのごほうびと値段を決めておきます。貯めたゴールドと交換できます。</li>
+  </ol>
+  <h2>こんなときに便利</h2>
+  <ul>
+    <li><b>筋トレや勉強が続かないとき</b>：効果が見えるまで時間がかかることでも、チェックした日に数字が増えます。同じ習慣を7日続けると経験値が10％増えるので、「あと2日で7日」が続ける理由になります。</li>
+    <li><b>間食や夜ふかしを減らしたいとき</b>：「やめたい」に入れておくと、やってしまった日はHPが減ります。がまんできた日には「心」の経験値が入るので、やらなかったことも成果として残ります。</li>
+    <li><b>買い物に自分なりの条件をつけたいとき</b>：「好きなケーキ 100G」のように値段を決めておけば、習慣をこなした分だけ気兼ねなく楽しめます。</li>
+  </ul>
   <h2>よくある質問</h2>
   <dl class="faq">
     <dt>無料ですか？登録は必要ですか？</dt>
@@ -144,6 +158,12 @@ footer a{color:var(--sub)}
     <dd>決めた曜日の習慣をチェックしないまま日をまたいだときと、やめたい習慣を「やってしまった」と記録したときです。その日の習慣をぜんぶ終えるとHPが10回復し、レベルアップすると全回復します。HPが0になると、ゴールドが半分になって全回復します（レベルは下がりません）。</dd>
     <dt>夜中の1時にチェックしたら、どの日になりますか？</dt>
     <dd>最初は朝3時を1日の区切りにしているので、前の日の分として記録されます。区切りの時刻は「記録」タブで変えられます。</dd>
+    <dt>最初はいくつ習慣を入れるといいですか？</dt>
+    <dd>1〜3個がおすすめです。決めた曜日にできないとHPが減るので、多く入れすぎると負けが続きます。「腕立て50回」より「腕立て5回」のように、疲れた日でもできる大きさから始めてください。</dd>
+    <dt>毎日できない習慣はどうしますか？</dt>
+    <dd>やる曜日だけを選んでください。選んでいない曜日はチェックしなくてもHPは減りません。ジムは月・木だけ、のように使えます。</dd>
+    <dt>ごほうびの値段はどう決めればいいですか？</dt>
+    <dd>少し待てば届く値段が目安です。何日か続けて1日に入るゴールドを見てから、小さなごほうびは数日分、大きなごほうびは2〜3週間分にすると、続ける張り合いになります。</dd>
   </dl>
 </section>
 <footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/yomimono/">読み物</a> ・ <a href="https://hibitool.com/about.html">運営者情報</a> ・ <a href="https://hibitool.com/contact.html">お問い合わせ</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
